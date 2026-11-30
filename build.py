@@ -1,0 +1,182 @@
+"""Builds every page of the site from the product list below.
+Edit PRODUCTS / CATS, then run: python3 build.py"""
+import html
+
+V = "5"
+PIN = "https://in.pinterest.com/dailyselfcareroutines/"
+
+# slug, nav label, page title, h1, intro, image, image position, seo title, seo description
+CATS = [
+ ("skincare", "Skincare", "Skincare picks", "Skincare picks",
+  "Cleansers, moisturisers, serums and sunscreen, sorted by skin type.", "dewy.jpg", "center",
+  "Best Skincare Products for Beginners: Cleanser, Moisturiser, Serum & Sunscreen",
+  "Beginner skincare picks sorted by skin type: face wash, moisturiser, serum and SPF 50 sunscreen."),
+ ("hair", "Hair Care", "Hair care picks", "Hair care picks",
+  "Hair oil and shampoo picks for your wash day.", "hair.jpg", "center 30%",
+  "Best Hair Oil and Shampoo Picks", "Popular hair oil and shampoo picks for a simple wash day."),
+ ("hairstyles", "Hair Tools", "Hair tools & accessories", "Hair tools & accessories",
+  "Gentle combs and scrunchies that are kind to your hair.", "hair.jpg", "center 8%",
+  "Hair Accessories: Wide Tooth Comb & Satin Scrunchies", "Wide tooth comb and satin scrunchie picks for less breakage."),
+ ("makeup", "Makeup", "Makeup picks", "Makeup picks",
+  "Easy everyday makeup basics with thousands of reviews.", "lips.jpg", "center",
+  "Everyday Makeup Basics: Lip Balm & Kajal Picks", "Popular, budget everyday makeup picks: tinted lip balm and kajal."),
+ ("workouts", "Fitness", "Home fitness picks", "Home fitness picks",
+  "Simple gear for working out at home.", "yoga.jpg", "center 30%",
+  "Home Workout Equipment for Beginners: Yoga Mat & Resistance Bands", "Beginner home workout gear: a yoga mat and resistance loop bands."),
+ ("food", "Drinks", "Healthy drink picks", "Healthy drink picks",
+  "Green tea and a bottle to keep you drinking water all day.", "greentea.jpg", "center",
+  "Green Tea & Water Bottle Picks", "Popular green tea and a 1 litre steel water bottle."),
+ ("habits", "Sleep & Rest", "Sleep & rest picks", "Sleep & rest picks",
+  "Little things for better rest and tired eyes.", "bed.jpg", "center",
+  "Sleep Mask & Under Eye Patch Picks", "A silk sleep mask and hydrating under-eye patches."),
+ ("quotes", "Planners", "Planners & journals", "Planners & journals",
+  "Undated planners to plan your day and keep your goals in one place.", "journal.jpg", "center",
+  "Undated Daily Planner & Journal Picks", "Undated A5 daily planners for to-do lists, goals and notes."),
+]
+CAT = {c[0]: c for c in CATS}
+
+# category slug, group heading (or ""), name, good for, one line, link, store
+PRODUCTS = [
+ ("skincare", "Cleansers", "Cetaphil Gentle Skin Cleanser", "Normal & dry skin", "A mild, low-foam face wash for everyday use.", "https://bitli.in/kccTK3A", "Nykaa"),
+ ("skincare", "Cleansers", "Cetaphil Oily Skin Cleanser", "Oily & combination skin", "A foaming face wash made for oily skin.", "https://bitli.in/8QxvqkZ", "Nykaa"),
+ ("skincare", "Moisturisers", "Neutrogena Hydro Boost Water Gel", "Oily & normal skin", "A light gel moisturiser with hyaluronic acid.", "https://bitli.in/WmjnRV3", "Nykaa"),
+ ("skincare", "Moisturisers", "Cetaphil Moisturising Lotion", "Dry & sensitive skin", "A simple, gentle lotion for dry skin.", "https://bitli.in/RoI6xll", "Nykaa"),
+ ("skincare", "Serums", "Minimalist 10% Niacinamide Serum", "Oily skin & marks", "A budget niacinamide serum, popular for oily skin.", "https://bitli.in/U7pY2so", "Nykaa"),
+ ("skincare", "Serums", "Minimalist 10% Vitamin C Serum", "Dull skin", "A beginner-strength vitamin C serum.", "https://bitli.in/a9Vh1t8", "Nykaa"),
+ ("skincare", "Sunscreen", "Minimalist Light Fluid SPF 50", "All skin types", "A thin, fluid SPF 50 for daily wear.", "https://bitli.in/Ib1SoIO", "Nykaa"),
+ ("skincare", "Sunscreen", "Neutrogena Ultrasheer SPF 50+", "Oily & sensitive skin", "A light, dry-touch SPF 50+ sunscreen.", "https://bitli.in/7zbxbLC", "Nykaa"),
+ ("hair", "", "Soulflower Rosemary Lavender Hair Oil", "Scalp massage", "A scented rosemary and lavender hair oil.", "https://bitli.in/e4d3YO1", "Nykaa"),
+ ("hair", "", "Mamaearth Onion Shampoo", "Everyday wash", "A popular budget shampoo with onion and keratin.", "https://bitli.in/ES927mw", "Nykaa"),
+ ("hairstyles", "", "Nat Habit Neem Wide Tooth Comb", "Detangling wet hair", "A handmade wooden wide tooth comb.", "https://bitli.in/qXxSaDp", "Nykaa"),
+ ("hairstyles", "", "Bronson Satin Scrunchies (2 pcs)", "Less pulling & creases", "Large, soft satin scrunchies.", "https://bitli.in/WiQG4ig", "Nykaa"),
+ ("makeup", "", "Maybelline Baby Lips Color Balm", "Tinted lips", "A tinted lip balm with a natural colour.", "https://bitli.in/0vjYLHQ", "Nykaa"),
+ ("makeup", "", "Lakme Eyeconic Kajal", "Everyday eyes", "A smudge-resistant black kajal pencil.", "https://bitli.in/bzI7QG1", "Nykaa"),
+ ("workouts", "", "Boldfit 6mm Yoga Mat", "Yoga & floor workouts", "An anti-skid yoga mat with a carry strap.", "https://fktr.in/IvTbGo9", "Flipkart"),
+ ("workouts", "", "Boldfit Mini Loop Resistance Bands", "Toning at home", "A set of mini loop bands with a carry bag.", "https://fktr.in/o6oqYOi", "Flipkart"),
+ ("food", "", "Tetley Lemon & Honey Green Tea (100 bags)", "Daily cup", "Green tea bags with lemon and honey flavour.", "https://fktr.in/XdjdiEj", "Flipkart"),
+ ("food", "", "Milton Thermosteel Flip Lid Bottle 1L", "Water all day", "A steel bottle that keeps drinks hot or cold.", "https://fktr.in/JpKqghm", "Flipkart"),
+ ("habits", "", "Bronson Silk Sleep Mask", "Darker, deeper sleep", "A smooth silk eye mask that blocks light.", "https://bitli.in/y0Ecl56", "Nykaa"),
+ ("habits", "", "Swiss Beauty Hydra Eye Patches", "Tired-looking eyes", "Hydrating under-eye gel patches.", "https://bitli.in/d6o0Eyc", "Nykaa"),
+ ("quotes", "", "The Papier Ocean Undated Daily Planner", "Daily to-do lists", "An A5 undated planner that lies flat.", "https://fktr.in/Urhfh9x", "Flipkart"),
+ ("quotes", "", "AccuPrints Daily Planner A5", "Planning your day", "A ruled A5 daily planner, 176 pages.", "https://fktr.in/txKpl38", "Flipkart"),
+]
+TOP = ["Minimalist Light Fluid SPF 50", "Cetaphil Gentle Skin Cleanser", "Minimalist 10% Niacinamide Serum",
+       "Maybelline Baby Lips Color Balm", "Boldfit 6mm Yoga Mat", "Milton Thermosteel Flip Lid Bottle 1L",
+       "Soulflower Rosemary Lavender Hair Oil", "Bronson Silk Sleep Mask"]
+
+e = html.escape
+DISC = ("<b>Affiliate disclosure:</b> product buttons are affiliate links. If you buy through them, "
+        "I may earn a small commission at no extra cost to you. Price and stock are shown on the store's site.")
+
+
+def head(title, desc):
+    return f'''<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="p:domain_verify" content="22573afec72f19050c49a3e690fdffe6"/>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | Self Care Picks</title>
+<meta name="description" content="{e(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v={V}">
+</head><body>
+<div class="topbar">Hand-picked self care products &middot; Shop on Nykaa &amp; Flipkart</div>
+<header><a class="brand" href="index.html">Self Care</a>
+<nav>{''.join(f'<a href="{c[0]}.html">{e(c[1])}</a>' for c in CATS)}<a href="products.html">All Picks</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false">Menu</button></header>
+'''
+
+
+def foot():
+    links = ''.join(f'<a href="{c[0]}.html">{e(c[2])}</a>' for c in CATS)
+    return f'''<footer>
+ <div class="fcols">
+  <div><span class="brand">Self Care</span><p>Hand-picked skincare, hair, makeup, fitness and wellness products, with links to trusted Indian stores.</p></div>
+  <div><h5>Shop</h5>{links}<a href="products.html">All picks</a></div>
+  <div><h5>Follow</h5><a href="{PIN}">@dailyselfcareroutines on Pinterest</a><p style="margin-top:8px">Routines and tips are posted on Pinterest.</p></div>
+ </div>
+ <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Images on this site are AI-generated.</p>
+</footer>
+<script src="main.js?v={V}"></script>
+</body></html>
+'''
+
+
+def card(p):
+    _, _, name, tag, line, url, store = p
+    return (f'<div class="prod"><div class="ptop"><small>{e(tag)}</small><span class="store">{e(store)}</span></div>'
+            f'<h3>{e(name)}</h3><p>{e(line)}</p>'
+            f'<a class="buy" href="{url}" target="_blank" rel="sponsored noopener">View on {e(store)} &rarr;</a></div>')
+
+
+def catrow(exclude=None):
+    return '<div class="catrow">' + ''.join(
+        f'<a class="catc" href="{c[0]}.html"><div class="ph"><img src="{c[5]}" alt="" style="object-position:{c[6]}"></div><span>{e(c[1])}</span></a>'
+        for c in CATS if c[0] != exclude) + '</div>'
+
+
+def write(fn, s):
+    open(fn, "w").write(s)
+
+
+# category pages
+for c in CATS:
+    slug, label, ptitle, h1, intro, img, pos, seo, sdesc = c
+    items = [p for p in PRODUCTS if p[0] == slug]
+    groups = []
+    for p in items:
+        if not groups or groups[-1][0] != p[1]:
+            groups.append((p[1], []))
+        groups[-1][1].append(p)
+    body = ''
+    for g, ps in groups:
+        if g:
+            body += f'<h2 class="gh">{e(g)}</h2>'
+        body += '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
+    write(f"{slug}.html", head(seo, sdesc) + f'''<div class="crumbs"><a href="index.html">Home</a> &rsaquo; {e(ptitle)}</div>
+<div class="cbanner"><div class="bg"><img src="{img}" alt="" style="object-position:{pos}"></div><div class="in"><span class="eyebrow">{len(items)} picks</span><h1>{e(h1)}</h1><p>{e(intro)}</p></div></div>
+<div class="disc">{DISC}</div>
+<main class="plist">{body}</main>
+<section class="more"><div class="wrap"><h2 class="title center">Shop other <em>categories</em></h2>{catrow(slug)}</div></section>
+''' + foot())
+
+# all picks
+allbody = ''
+for c in CATS:
+    ps = [p for p in PRODUCTS if p[0] == c[0]]
+    allbody += f'<h2 class="gh" id="{c[0]}"><a href="{c[0]}.html">{e(c[2])} &rarr;</a></h2><div class="pgrid g3">' + ''.join(card(p) for p in ps) + '</div>'
+write("products.html", head("All Product Picks: Skincare, Hair, Makeup, Fitness & Wellness",
+                            "Every self care product pick on one page, sorted by category.") + f'''<div class="crumbs"><a href="index.html">Home</a> &rsaquo; All picks</div>
+<div class="phero"><span class="eyebrow">{len(PRODUCTS)} picks</span><h1>All product picks</h1><p>Every pick on one page. Tap a button to see the price on the store.</p></div>
+<div class="disc">{DISC}</div>
+<main class="plist">{allbody}</main>
+''' + foot())
+
+# homepage
+top = [next(p for p in PRODUCTS if p[2] == n) for n in TOP]
+write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Wellness",
+                         "Hand-picked skincare, hair care, makeup, fitness and wellness products with links to Nykaa and Flipkart.") + f'''<div class="hero">
+ <div class="bg"><img src="hero.jpg" alt="Woman applying moisturiser"></div>
+ <div class="hero-in">
+  <span class="eyebrow" style="color:#f0cdbd">Hand-picked &middot; Well reviewed &middot; Budget friendly</span>
+  <h1>Self care products,<br><em>picked for you.</em></h1>
+  <p>Skincare, hair, makeup, fitness and wellness picks. Tap any product to see it on Nykaa or Flipkart.</p>
+  <div class="hero-btns"><a class="btn solid" href="skincare.html">Shop skincare</a><a class="btn" href="products.html">See all picks</a></div>
+ </div>
+</div>
+<section class="cats"><div class="wrap"><div class="center"><span class="eyebrow">Shop by category</span><h2 class="title">What are you <em>looking for?</em></h2></div>{catrow()}</div></section>
+<section class="tops"><div class="wrap"><div class="center"><span class="eyebrow">Most loved</span><h2 class="title">Top <em>picks</em></h2></div>
+<div class="pgrid g4">{''.join(card(p) for p in top)}</div>
+<p class="center" style="margin-top:36px"><a class="btn dark" href="products.html">See all {len(PRODUCTS)} picks</a></p></div></section>
+<div class="trust"><div class="row">
+ <div><b>Well reviewed</b><span>Popular products with thousands of ratings</span></div>
+ <div><b>Trusted stores</b><span>Every link goes to Nykaa or Flipkart</span></div>
+ <div><b>By skin type</b><span>Each pick says who it suits</span></div>
+ <div><b>Budget friendly</b><span>Mostly affordable everyday products</span></div>
+</div></div>
+<div class="disc" style="margin:40px auto">{DISC}</div>
+<div class="quote">
+ <div class="bg"><img src="journal.jpg" alt=""></div>
+ <div class="in"><span class="eyebrow" style="color:#f0cdbd">Routines &amp; tips</span><p>Find step-by-step routines on our Pinterest.</p><a class="btn" href="{PIN}">Follow on Pinterest</a></div>
+</div>
+''' + foot())
+print("built", len(CATS) + 2, "pages,", len(PRODUCTS), "products")
