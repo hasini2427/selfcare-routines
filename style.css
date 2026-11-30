@@ -261,3 +261,23 @@ nav a{margin-left:22px;letter-spacing:.16em;white-space:nowrap}
 .hsec{margin-top:48px}.hsec:first-child{margin-top:0}
 .hhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .hhead .title{margin:0}.hhead a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:inherit}
+
+/* v7 airy Tira-style spacing + product pictures */
+.pgrid{gap:40px 32px}
+.pgrid.g4{gap:44px 28px}
+.prod{padding:0;gap:10px;border:0;background:transparent}
+.prod:hover{box-shadow:none;transform:none}
+.prod .pimg{background:#f4ece6;overflow:hidden;margin-bottom:10px}
+.prod .pimg img{display:block;width:100%;height:auto;transition:transform .5s}
+.prod:hover .pimg img{transform:scale(1.05)}
+.prod .ptop,.prod h3,.prod p{padding:0 4px}
+.prod h3{font-size:24px}
+.prod .buy{margin-top:12px}
+.hsec{margin-top:96px}
+.hhead{margin-bottom:34px}
+.tops{padding:90px 6%}
+.plist{padding:40px 6% 100px}
+.gh{margin:80px 0 30px}.gh:first-child{margin-top:20px}
+.more{padding-top:20px}
+@media(max-width:1000px){.pgrid.g4,.pgrid.g3{gap:36px 22px}}
+@media(max-width:520px){.hsec{margin-top:64px}.pgrid{gap:44px}.gh{margin:56px 0 22px}.prod{padding:0}}

@@ -2,7 +2,7 @@
 Edit PRODUCTS / CATS, then run: python3 build.py"""
 import html
 
-V = "6"
+V = "7"
 PIN = "https://in.pinterest.com/dailyselfcareroutines/"
 
 # slug, nav label, page title, h1, intro, image, image position, seo title, seo description
@@ -88,16 +88,27 @@ def foot():
   <div><h5>Shop</h5>{links}<a href="products.html">All picks</a></div>
   <div><h5>Follow</h5><a href="{PIN}">@dailyselfcareroutines on Pinterest</a><p style="margin-top:8px">Routines and tips are posted on Pinterest.</p></div>
  </div>
- <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Images on this site are AI-generated.</p>
+ <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Product pictures are simple illustrations of each product type, not store photos. Other images are AI-generated.</p>
 </footer>
 <script src="main.js?v={V}"></script>
 </body></html>
 '''
 
 
+ART = {"Cetaphil Gentle Skin Cleanser":"cleanser","Cetaphil Oily Skin Cleanser":"cleanser","Neutrogena Hydro Boost Water Gel":"gel-jar",
+ "Cetaphil Moisturising Lotion":"lotion","Minimalist 10% Niacinamide Serum":"serum","Minimalist 10% Vitamin C Serum":"serum",
+ "Minimalist Light Fluid SPF 50":"sunscreen","Neutrogena Ultrasheer SPF 50+":"sunscreen","Swiss Beauty Hydra Eye Patches":"eye-patches",
+ "Soulflower Rosemary Lavender Hair Oil":"hair-oil","Mamaearth Onion Shampoo":"shampoo","Nat Habit Neem Wide Tooth Comb":"comb",
+ "Bronson Satin Scrunchies (2 pcs)":"scrunchies","Maybelline Baby Lips Color Balm":"lip-balm","Lakme Eyeconic Kajal":"kajal",
+ "Boldfit 6mm Yoga Mat":"yoga-mat","Boldfit Mini Loop Resistance Bands":"bands","Bronson Silk Sleep Mask":"sleep-mask",
+ "Tetley Lemon & Honey Green Tea (100 bags)":"green-tea","Milton Thermosteel Flip Lid Bottle 1L":"bottle",
+ "The Papier Ocean Undated Daily Planner":"planner","AccuPrints Daily Planner A5":"planner"}
+
+
 def card(p):
     _, _, name, tag, line, url, store = p
-    return (f'<div class="prod"><div class="ptop"><small>{e(tag)}</small><span class="store">{e(store)}</span></div>'
+    img = f'<div class="pimg"><img src="p/{ART[name]}.svg" alt="{e(name)}" loading="lazy" width="400" height="400"></div>'
+    return (f'<div class="prod">{img}<div class="ptop"><small>{e(tag)}</small><span class="store">{e(store)}</span></div>'
             f'<h3>{e(name)}</h3><p>{e(line)}</p>'
             f'<a class="buy" href="{url}" target="_blank" rel="sponsored noopener">View on {e(store)} &rarr;</a></div>')
 
