@@ -256,3 +256,8 @@ nav a{margin-left:22px;letter-spacing:.16em;white-space:nowrap}
  .cbanner{padding:46px 6%}
  .disc{margin:16px 5% 0}
 }
+
+/* v6 homepage category sections */
+.hsec{margin-top:48px}.hsec:first-child{margin-top:0}
+.hhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.hhead .title{margin:0}.hhead a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:inherit}

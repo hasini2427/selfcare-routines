@@ -2,33 +2,27 @@
 Edit PRODUCTS / CATS, then run: python3 build.py"""
 import html
 
-V = "5"
+V = "6"
 PIN = "https://in.pinterest.com/dailyselfcareroutines/"
 
 # slug, nav label, page title, h1, intro, image, image position, seo title, seo description
 CATS = [
  ("skincare", "Skincare", "Skincare picks", "Skincare picks",
-  "Cleansers, moisturisers, serums and sunscreen, sorted by skin type.", "dewy.jpg", "center",
+  "Cleansers, moisturisers, serums, sunscreen and eye patches, sorted by skin type.", "dewy.jpg", "center",
   "Best Skincare Products for Beginners: Cleanser, Moisturiser, Serum & Sunscreen",
   "Beginner skincare picks sorted by skin type: face wash, moisturiser, serum and SPF 50 sunscreen."),
  ("hair", "Hair Care", "Hair care picks", "Hair care picks",
-  "Hair oil and shampoo picks for your wash day.", "hair.jpg", "center 30%",
-  "Best Hair Oil and Shampoo Picks", "Popular hair oil and shampoo picks for a simple wash day."),
- ("hairstyles", "Hair Tools", "Hair tools & accessories", "Hair tools & accessories",
-  "Gentle combs and scrunchies that are kind to your hair.", "hair.jpg", "center 8%",
-  "Hair Accessories: Wide Tooth Comb & Satin Scrunchies", "Wide tooth comb and satin scrunchie picks for less breakage."),
+  "Hair oil, shampoo, a wide tooth comb and satin scrunchies.", "hair.jpg", "center 30%",
+  "Best Hair Care Picks: Hair Oil, Shampoo, Comb & Scrunchies", "Hair oil, shampoo, a wide tooth comb and satin scrunchie picks."),
  ("makeup", "Makeup", "Makeup picks", "Makeup picks",
   "Easy everyday makeup basics with thousands of reviews.", "lips.jpg", "center",
   "Everyday Makeup Basics: Lip Balm & Kajal Picks", "Popular, budget everyday makeup picks: tinted lip balm and kajal."),
- ("workouts", "Fitness", "Home fitness picks", "Home fitness picks",
-  "Simple gear for working out at home.", "yoga.jpg", "center 30%",
-  "Home Workout Equipment for Beginners: Yoga Mat & Resistance Bands", "Beginner home workout gear: a yoga mat and resistance loop bands."),
+ ("workouts", "Fitness & Wellness", "Fitness & wellness picks", "Fitness & wellness picks",
+  "Simple gear for working out at home, plus a sleep mask for better rest.", "yoga.jpg", "center 30%",
+  "Home Workout Gear & Sleep Mask Picks", "Beginner home workout gear (yoga mat, resistance bands) and a silk sleep mask."),
  ("food", "Drinks", "Healthy drink picks", "Healthy drink picks",
   "Green tea and a bottle to keep you drinking water all day.", "greentea.jpg", "center",
   "Green Tea & Water Bottle Picks", "Popular green tea and a 1 litre steel water bottle."),
- ("habits", "Sleep & Rest", "Sleep & rest picks", "Sleep & rest picks",
-  "Little things for better rest and tired eyes.", "bed.jpg", "center",
-  "Sleep Mask & Under Eye Patch Picks", "A silk sleep mask and hydrating under-eye patches."),
  ("quotes", "Planners", "Planners & journals", "Planners & journals",
   "Undated planners to plan your day and keep your goals in one place.", "journal.jpg", "center",
   "Undated Daily Planner & Journal Picks", "Undated A5 daily planners for to-do lists, goals and notes."),
@@ -45,18 +39,18 @@ PRODUCTS = [
  ("skincare", "Serums", "Minimalist 10% Vitamin C Serum", "Dull skin", "A beginner-strength vitamin C serum.", "https://bitli.in/a9Vh1t8", "Nykaa"),
  ("skincare", "Sunscreen", "Minimalist Light Fluid SPF 50", "All skin types", "A thin, fluid SPF 50 for daily wear.", "https://bitli.in/Ib1SoIO", "Nykaa"),
  ("skincare", "Sunscreen", "Neutrogena Ultrasheer SPF 50+", "Oily & sensitive skin", "A light, dry-touch SPF 50+ sunscreen.", "https://bitli.in/7zbxbLC", "Nykaa"),
- ("hair", "", "Soulflower Rosemary Lavender Hair Oil", "Scalp massage", "A scented rosemary and lavender hair oil.", "https://bitli.in/e4d3YO1", "Nykaa"),
- ("hair", "", "Mamaearth Onion Shampoo", "Everyday wash", "A popular budget shampoo with onion and keratin.", "https://bitli.in/ES927mw", "Nykaa"),
- ("hairstyles", "", "Nat Habit Neem Wide Tooth Comb", "Detangling wet hair", "A handmade wooden wide tooth comb.", "https://bitli.in/qXxSaDp", "Nykaa"),
- ("hairstyles", "", "Bronson Satin Scrunchies (2 pcs)", "Less pulling & creases", "Large, soft satin scrunchies.", "https://bitli.in/WiQG4ig", "Nykaa"),
+ ("hair", "Oil & shampoo", "Soulflower Rosemary Lavender Hair Oil", "Scalp massage", "A scented rosemary and lavender hair oil.", "https://bitli.in/e4d3YO1", "Nykaa"),
+ ("hair", "Oil & shampoo", "Mamaearth Onion Shampoo", "Everyday wash", "A popular budget shampoo with onion and keratin.", "https://bitli.in/ES927mw", "Nykaa"),
+ ("hair", "Combs & accessories", "Nat Habit Neem Wide Tooth Comb", "Detangling wet hair", "A handmade wooden wide tooth comb.", "https://bitli.in/qXxSaDp", "Nykaa"),
+ ("hair", "Combs & accessories", "Bronson Satin Scrunchies (2 pcs)", "Less pulling & creases", "Large, soft satin scrunchies.", "https://bitli.in/WiQG4ig", "Nykaa"),
  ("makeup", "", "Maybelline Baby Lips Color Balm", "Tinted lips", "A tinted lip balm with a natural colour.", "https://bitli.in/0vjYLHQ", "Nykaa"),
  ("makeup", "", "Lakme Eyeconic Kajal", "Everyday eyes", "A smudge-resistant black kajal pencil.", "https://bitli.in/bzI7QG1", "Nykaa"),
- ("workouts", "", "Boldfit 6mm Yoga Mat", "Yoga & floor workouts", "An anti-skid yoga mat with a carry strap.", "https://fktr.in/IvTbGo9", "Flipkart"),
- ("workouts", "", "Boldfit Mini Loop Resistance Bands", "Toning at home", "A set of mini loop bands with a carry bag.", "https://fktr.in/o6oqYOi", "Flipkart"),
+ ("workouts", "Workout gear", "Boldfit 6mm Yoga Mat", "Yoga & floor workouts", "An anti-skid yoga mat with a carry strap.", "https://fktr.in/IvTbGo9", "Flipkart"),
+ ("workouts", "Workout gear", "Boldfit Mini Loop Resistance Bands", "Toning at home", "A set of mini loop bands with a carry bag.", "https://fktr.in/o6oqYOi", "Flipkart"),
  ("food", "", "Tetley Lemon & Honey Green Tea (100 bags)", "Daily cup", "Green tea bags with lemon and honey flavour.", "https://fktr.in/XdjdiEj", "Flipkart"),
  ("food", "", "Milton Thermosteel Flip Lid Bottle 1L", "Water all day", "A steel bottle that keeps drinks hot or cold.", "https://fktr.in/JpKqghm", "Flipkart"),
- ("habits", "", "Bronson Silk Sleep Mask", "Darker, deeper sleep", "A smooth silk eye mask that blocks light.", "https://bitli.in/y0Ecl56", "Nykaa"),
- ("habits", "", "Swiss Beauty Hydra Eye Patches", "Tired-looking eyes", "Hydrating under-eye gel patches.", "https://bitli.in/d6o0Eyc", "Nykaa"),
+ ("workouts", "Rest", "Bronson Silk Sleep Mask", "Darker, deeper sleep", "A smooth silk eye mask that blocks light.", "https://bitli.in/y0Ecl56", "Nykaa"),
+ ("skincare", "Eye care", "Swiss Beauty Hydra Eye Patches", "Tired-looking eyes", "Hydrating under-eye gel patches.", "https://bitli.in/d6o0Eyc", "Nykaa"),
  ("quotes", "", "The Papier Ocean Undated Daily Planner", "Daily to-do lists", "An A5 undated planner that lies flat.", "https://fktr.in/Urhfh9x", "Flipkart"),
  ("quotes", "", "AccuPrints Daily Planner A5", "Planning your day", "A ruled A5 daily planner, 176 pages.", "https://fktr.in/txKpl38", "Flipkart"),
 ]
@@ -152,7 +146,14 @@ write("products.html", head("All Product Picks: Skincare, Hair, Makeup, Fitness 
 ''' + foot())
 
 # homepage
-top = [next(p for p in PRODUCTS if p[2] == n) for n in TOP]
+homesecs = ''
+for c in CATS:
+    ps = [p for p in PRODUCTS if p[0] == c[0]][:4]
+    homesecs += (f'<div class="hsec"><div class="hhead"><h2 class="title">{e(c[1])}</h2><a href="{c[0]}.html">See all {e(c[1])} &rarr;</a></div>'
+                 f'<div class="pgrid g4">' + ''.join(card(p) for p in ps) + '</div></div>')
+# old page addresses (used by earlier pins) now forward to the merged pages
+for old, new in (("hairstyles", "hair"), ("habits", "workouts")):
+    write(f"{old}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{new}.html"><meta name="robots" content="noindex"><title>Redirecting</title></head><body><a href="{new}.html">Continue</a></body></html>')
 write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Wellness",
                          "Hand-picked skincare, hair care, makeup, fitness and wellness products with links to Nykaa and Flipkart.") + f'''<div class="hero">
  <div class="bg"><img src="hero.jpg" alt="Woman applying moisturiser"></div>
@@ -164,8 +165,7 @@ write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Well
  </div>
 </div>
 <section class="cats"><div class="wrap"><div class="center"><span class="eyebrow">Shop by category</span><h2 class="title">What are you <em>looking for?</em></h2></div>{catrow()}</div></section>
-<section class="tops"><div class="wrap"><div class="center"><span class="eyebrow">Most loved</span><h2 class="title">Top <em>picks</em></h2></div>
-<div class="pgrid g4">{''.join(card(p) for p in top)}</div>
+<section class="tops"><div class="wrap">{homesecs}
 <p class="center" style="margin-top:36px"><a class="btn dark" href="products.html">See all {len(PRODUCTS)} picks</a></p></div></section>
 <div class="trust"><div class="row">
  <div><b>Well reviewed</b><span>Popular products with thousands of ratings</span></div>
