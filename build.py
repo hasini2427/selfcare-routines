@@ -2,7 +2,7 @@
 Edit PRODUCTS / CATS, then run: python3 build.py"""
 import html
 
-V = "7"
+V = "8"
 PIN = "https://in.pinterest.com/dailyselfcareroutines/"
 
 # slug, nav label, page title, h1, intro, image, image position, seo title, seo description
@@ -88,7 +88,7 @@ def foot():
   <div><h5>Shop</h5>{links}<a href="products.html">All picks</a></div>
   <div><h5>Follow</h5><a href="{PIN}">@dailyselfcareroutines on Pinterest</a><p style="margin-top:8px">Routines and tips are posted on Pinterest.</p></div>
  </div>
- <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Product pictures are simple illustrations of each product type, not store photos. Other images are AI-generated.</p>
+ <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Product pictures are AI-generated images of each product type, not store photos, so the real product may look different.</p>
 </footer>
 <script src="main.js?v={V}"></script>
 </body></html>
@@ -107,7 +107,7 @@ ART = {"Cetaphil Gentle Skin Cleanser":"cleanser","Cetaphil Oily Skin Cleanser":
 
 def card(p):
     _, _, name, tag, line, url, store = p
-    img = f'<div class="pimg"><img src="p/{ART[name]}.svg" alt="{e(name)}" loading="lazy" width="400" height="400"></div>'
+    img = f'<div class="pimg"><img src="p/{ART[name]}.jpg" alt="{e(name)}" loading="lazy" width="400" height="400"></div>'
     return (f'<div class="prod">{img}<div class="ptop"><small>{e(tag)}</small><span class="store">{e(store)}</span></div>'
             f'<h3>{e(name)}</h3><p>{e(line)}</p>'
             f'<a class="buy" href="{url}" target="_blank" rel="sponsored noopener">View on {e(store)} &rarr;</a></div>')
