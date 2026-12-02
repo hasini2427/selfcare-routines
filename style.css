@@ -157,7 +157,7 @@ footer p{max-width:620px;margin:20px auto 0;font-size:12px;opacity:.75;line-heig
 .crumbs{background:#fff;border-bottom:1px solid var(--line);padding:12px 6%;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 .crumbs a{color:var(--rose);font-weight:500}
 .explore{background:var(--bg);padding:80px 6%;border-top:1px solid var(--line);text-align:center}
-.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;max-width:1000px;margin:0 auto 30px;text-align:left}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;max-width:1100px;gap:40px;max-width:1000px;margin:0 auto 30px;text-align:left}
 .fcols h5{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:12px}
 .fcols a{display:block;border:0;margin:7px 0;font-size:14px}
 .fcols .brand{margin-bottom:10px}
@@ -297,3 +297,20 @@ nav a{margin-left:22px;letter-spacing:.16em;white-space:nowrap}
  .hero-in,.cbanner .in{order:1;padding:46px 7%}
  .hero .bg{height:340px}
 }
+
+/* v9 guides */
+.guide{max-width:760px;margin:0 auto;padding:10px 6% 50px;font-size:17px;line-height:1.8;color:#3a2f2a}
+.guide h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;margin:38px 0 10px;line-height:1.15}
+.guide p{margin:0 0 14px}
+.guide ul{margin:0 0 14px;padding-left:22px}
+.guide li{margin-bottom:8px}
+.guide a{color:var(--rose);text-decoration:underline}
+.guide .note{background:var(--blush);padding:14px 18px;font-size:14px;color:var(--soft);margin-top:34px}
+.glist{max-width:1100px;margin:auto;padding:30px 6% 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px}
+.gcard{display:block;background:#fff;padding:30px 28px;border:1px solid var(--line);transition:.3s}
+.gcard:hover{box-shadow:0 18px 40px rgba(40,25,15,.1);transform:translateY(-3px)}
+.gcard h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.2;margin-bottom:10px}
+.gcard p{color:var(--soft);font-size:15px;line-height:1.7;margin-bottom:14px}
+.gcard span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.phero p{max-width:640px}
+@media(max-width:700px){.fcols{grid-template-columns:1fr}}

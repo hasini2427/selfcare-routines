@@ -1,9 +1,12 @@
 """Builds every page of the site from the product list below.
 Edit PRODUCTS / CATS, then run: python3 build.py"""
 import html
+from guides import GUIDES
 
-V = "8"
+V = "9"
 PIN = "https://in.pinterest.com/dailyselfcareroutines/"
+BASE = "https://hasini2427.github.io/selfcare-routines/"
+TODAY = "2026-12-02"
 
 # slug, nav label, page title, h1, intro, image, image position, seo title, seo description
 CATS = [
@@ -63,20 +66,21 @@ DISC = ("<b>Affiliate disclosure:</b> product buttons are affiliate links. If yo
         "I may earn a small commission at no extra cost to you. Price and stock are shown on the store's site.")
 
 
-def head(title, desc):
+def head(title, desc, fn=None):
+    canon = f'<link rel="canonical" href="{BASE}{fn}">' if fn else ""
     return f'''<!DOCTYPE html>
 <html lang="en"><head>
 <meta name="p:domain_verify" content="22573afec72f19050c49a3e690fdffe6"/>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | Self Care Picks</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(desc)}">{canon}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={V}">
 </head><body>
 <div class="topbar">Hand-picked self care products &middot; Shop on Nykaa &amp; Flipkart</div>
 <header><a class="brand" href="index.html">Self Care</a>
-<nav>{''.join(f'<a href="{c[0]}.html">{e(c[1])}</a>' for c in CATS)}<a href="products.html">All Picks</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false">Menu</button></header>
+<nav>{''.join(f'<a href="{c[0]}.html">{e(c[1])}</a>' for c in CATS)}<a href="products.html">All Picks</a><a href="guides.html">Guides</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false">Menu</button></header>
 '''
 
 
@@ -86,6 +90,7 @@ def foot():
  <div class="fcols">
   <div><span class="brand">Self Care</span><p>Hand-picked skincare, hair, makeup, fitness and wellness products, with links to trusted Indian stores.</p></div>
   <div><h5>Shop</h5>{links}<a href="products.html">All picks</a></div>
+  <div><h5>About</h5><a href="guides.html">Guides</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
   <div><h5>Follow</h5><a href="{PIN}">@dailyselfcareroutines on Pinterest</a><p style="margin-top:8px">Routines and tips are posted on Pinterest.</p></div>
  </div>
  <p>Product picks are general suggestions, not medical advice. Check ingredients for allergies and patch test new products. Product buttons are affiliate links, which cost you nothing extra. Product pictures are AI-generated images of each product type, not store photos, so the real product may look different.</p>
@@ -190,4 +195,60 @@ write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Well
  <div class="in"><span class="eyebrow" style="color:#f0cdbd">Routines &amp; tips</span><p>Find step-by-step routines on our Pinterest.</p><a class="btn" href="{PIN}">Follow on Pinterest</a></div>
 </div>
 ''' + foot())
-print("built", len(CATS) + 2, "pages,", len(PRODUCTS), "products")
+
+# ---------- guides and trust pages ----------
+PBYNAME = {p[2]: p for p in PRODUCTS}
+sitepages = ["index.html", "products.html"] + [f"{c[0]}.html" for c in CATS]
+write_list = []
+for g in GUIDES:
+    slug, title, desc, intro, secs, prods = g
+    fn = f"guide-{slug}.html"
+    body = ''
+    for h, paras, bullets in secs:
+        body += f'<h2>{e(h)}</h2>' + ''.join(f'<p>{e(t)}</p>' for t in paras)
+        if bullets:
+            body += '<ul>' + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul>'
+    picks = '<div class="pgrid g3">' + ''.join(card(PBYNAME[n]) for n in prods) + '</div>'
+    write(fn, head(title, desc, fn) + f'''<div class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="guides.html">Guides</a> &rsaquo; Guide</div>
+<div class="phero"><span class="eyebrow">Guide &middot; Updated December 2026</span><h1>{e(title)}</h1><p>{e(intro)}</p></div>
+<article class="guide">{body}
+<p class="note">This guide is general information, not medical advice. If you have a skin, scalp or health condition, ask a doctor or dermatologist.</p></article>
+<section class="plist" style="padding-top:0"><h2 class="gh">Picks mentioned in this guide</h2><div class="disc" style="margin:0 0 24px">{DISC}</div>{picks}</section>
+''' + foot())
+    sitepages.append(fn)
+gl = ''.join(f'<a class="gcard" href="guide-{g[0]}.html"><h3>{e(g[1])}</h3><p>{e(g[2])}</p><span>Read the guide &rarr;</span></a>' for g in GUIDES)
+write("guides.html", head("Self Care Guides: Skincare, Hair, Workouts & Wellness", "Simple beginner guides to skincare, hair care, home workouts, sleep and daily self care routines.", "guides.html") + f'''<div class="crumbs"><a href="index.html">Home</a> &rsaquo; Guides</div>
+<div class="phero"><span class="eyebrow">{len(GUIDES)} guides</span><h1>Self care guides</h1><p>Simple, step-by-step guides for beginners. No jargon.</p></div>
+<main class="glist">{gl}</main>
+''' + foot())
+sitepages.append("guides.html")
+
+def info(fn, title, desc, h1, inner):
+    write(fn, head(title, desc, fn) + f'''<div class="crumbs"><a href="index.html">Home</a> &rsaquo; {e(h1)}</div>
+<div class="phero"><h1>{e(h1)}</h1></div><article class="guide">{inner}</article>
+''' + foot())
+    sitepages.append(fn)
+
+info("about.html", "About Self Care Picks", "Who runs Self Care Picks, how products are chosen, and how this site earns money.", "About",
+ """<p>Self Care Picks is a small, independent website with simple beginner guides and hand-picked self care products. It is linked to the Pinterest account <a href="%s">@dailyselfcareroutines</a>.</p>
+<h2>How products are chosen</h2><p>Picks come from popular, well-reviewed products on Nykaa and Flipkart. I have not personally tested every product. Descriptions are based on the store listings and general guidance, so please read the product page and the ingredient list before buying.</p>
+<h2>How this site earns money</h2><p>Product buttons are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. This never changes the price you pay.</p>
+<h2>About the pictures</h2><p>Product pictures on this site are AI-generated images of each product type, not store photos, so the real product may look different.</p>
+<h2>Not medical advice</h2><p>I am not a doctor or dermatologist. Guides are general information. If you have a skin, scalp or health condition, please speak to a qualified professional.</p>""" % PIN)
+
+info("privacy.html", "Privacy Policy", "How Self Care Picks handles your data, cookies and affiliate links.", "Privacy policy",
+ """<p>This website does not have accounts, comment forms or a newsletter, and it does not ask for your name or email.</p>
+<h2>What is collected</h2><p>I do not run analytics on this site. The website is hosted on GitHub Pages, which may keep standard server logs such as IP addresses. Fonts are loaded from Google Fonts, so your browser connects to Google servers to download them.</p>
+<h2>Affiliate links and cookies</h2><p>When you click a product button, you are sent to Nykaa or Flipkart through an affiliate tracking link. These companies and their affiliate partners may set cookies on your device to record that your visit came from this site, so that a commission can be credited. Please read their own privacy policies for details.</p>
+<h2>External links</h2><p>This site links to other websites, including Pinterest, Nykaa and Flipkart. I am not responsible for their content or privacy practices.</p>
+<h2>Changes</h2><p>This policy may be updated. The latest version is always on this page. Last updated: December 2026.</p>""")
+
+info("contact.html", "Contact", "How to contact Self Care Picks.", "Contact",
+ """<p>The easiest way to reach me is by sending a message on Pinterest: <a href="%s">@dailyselfcareroutines</a>.</p>
+<p>If you spot a broken link, a wrong product detail or something that should be corrected, please send a message there and I will fix it as soon as I can.</p>""" % PIN)
+
+# sitemap
+urls = ''.join(f'<url><loc>{BASE}{"" if p == "index.html" else p}</loc><lastmod>{TODAY}</lastmod></url>' for p in sitepages)
+write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+
+print("built", len(sitepages), "pages,", len(PRODUCTS), "products")
