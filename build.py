@@ -3,7 +3,7 @@ Edit PRODUCTS / CATS, then run: python3 build.py"""
 import html
 from guides import GUIDES
 
-V = "9"
+V = "10"
 PIN = "https://in.pinterest.com/dailyselfcareroutines/"
 BASE = "https://hasini2427.github.io/selfcare-routines/"
 TODAY = "2026-12-02"
@@ -170,6 +170,7 @@ for c in CATS:
 # old page addresses (used by earlier pins) now forward to the merged pages
 for old, new in (("hairstyles", "hair"), ("habits", "workouts")):
     write(f"{old}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{new}.html"><meta name="robots" content="noindex"><title>Redirecting</title></head><body><a href="{new}.html">Continue</a></body></html>')
+HG = ''.join(f'<a class="gcard" href="guide-{g[0]}.html"><h3>{e(g[1])}</h3><p>{e(g[2])}</p><span>Read the guide &rarr;</span></a>' for g in GUIDES[:3])
 write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Wellness",
                          "Hand-picked skincare, hair care, makeup, fitness and wellness products with links to Nykaa and Flipkart.") + f'''<div class="hero">
  <div class="bg"><img src="hero.jpg" alt="Woman applying moisturiser"></div>
@@ -183,6 +184,7 @@ write("index.html", head("Self Care Product Picks: Skincare, Hair, Makeup & Well
 <section class="cats"><div class="wrap"><div class="center"><span class="eyebrow">Shop by category</span><h2 class="title">What are you <em>looking for?</em></h2></div>{catrow()}</div></section>
 <section class="tops"><div class="wrap">{homesecs}
 <p class="center" style="margin-top:36px"><a class="btn dark" href="products.html">See all {len(PRODUCTS)} picks</a></p></div></section>
+<section class="hguides"><div class="wrap"><div class="center"><span class="eyebrow">New</span><h2 class="title">Beginner <em>guides</em></h2></div><div class="glist" style="padding:24px 0 10px">{HG}</div><p class="center"><a class="btn dark" href="guides.html">See all guides</a></p></div></section>
 <div class="trust"><div class="row">
  <div><b>Well reviewed</b><span>Popular products with thousands of ratings</span></div>
  <div><b>Trusted stores</b><span>Every link goes to Nykaa or Flipkart</span></div>
